@@ -1,6 +1,6 @@
 # 字体守护 · FontGuard
 
-一个**轻量、开源、不联网**的 HyperOS / MIUI 字体防还原工具。导入字体使用font3
+一个**轻量、开源、不联网**的 HyperOS / MIUI 字体防还原工具。导入字体使用Font3。
 
 
 > 小米主题管理器默认每 8 小时检查一次主题/字体试用是否到期。到期后，第三方字体会被自动还原成系统默认字体。FontGuard 用无障碍服务常驻一个高优先级广播接收器，在系统发出 `miui.intent.action.CHECK_TIME_UP` 时调用 `abortBroadcast()`，让系统收不到这条有序广播，从而保住你的字体。
