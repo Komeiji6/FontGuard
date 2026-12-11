@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">字体守护</string>
+    <string name="accessibility_service_label">字体守护·保活服务</string>
+    <string name="accessibility_description">主题字体保护保活服务，不读取屏幕内容。</string>
+</resources>
