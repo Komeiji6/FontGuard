@@ -156,11 +156,13 @@ public class MainActivity extends Activity {
         boolean enabled = Prefs.isEnabled(this);
         switchEnabled.setChecked(enabled);
 
-        boolean accessibilityOn = isAccessibilityEnabled();
+        boolean accessibilityEnabled = GuardAccessibilityService.isEnabled(this);
+        boolean accessibilityConnected = GuardAccessibilityService.isConnected();
         boolean running = enabled && GuardService.isRunning();
-        buttonAccessibility.setText(accessibilityOn ? "无障碍设置" : "开启无障碍");
+        buttonAccessibility.setText(accessibilityEnabled ? "无障碍设置" : "开启无障碍");
         statusService.setText("服务：" + (running ? "运行中" : "未运行"));
-        statusAccessibility.setText("无障碍：" + (accessibilityOn ? "已开启" : "未开启"));
+        statusAccessibility.setText("无障碍：" + (!accessibilityEnabled
+                ? "未开启" : (accessibilityConnected ? "已开启" : "未连接")));
         statusBattery.setText("电池：" + (isIgnoringBattery() ? "无限制" : "未设置"));
         Boolean autostart = isAutostartEnabled();
         statusAutostart.setText("自启动：" + (autostart == null ? "未知" : (autostart ? "已开启" : "未开启")));
@@ -176,21 +178,6 @@ public class MainActivity extends Activity {
             statusShizuku.setText("Shizuku：已授权");
             buttonShizuku.setText("Shizuku 一键开启");
         }
-    }
-
-    private boolean isAccessibilityEnabled() {
-        int enabled = Settings.Secure.getInt(
-                getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 0);
-        if (enabled != 1) {
-            return false;
-        }
-        String services = Settings.Secure.getString(
-                getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        if (services == null) {
-            return false;
-        }
-        ComponentName cn = new ComponentName(this, GuardAccessibilityService.class);
-        return services.contains(cn.flattenToString());
     }
 
     private boolean isIgnoringBattery() {

@@ -67,13 +67,13 @@ final class ShizukuHelper {
             ComponentName cn = new ComponentName(context, GuardAccessibilityService.class);
             String component = cn.flattenToString();
 
-            String current = Settings.Secure.getString(
-                    context.getContentResolver(),
-                    Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-            if (current == null) {
-                current = "";
-            }
-            if (!current.contains(component)) {
+            if (!GuardAccessibilityService.isListed(context)) {
+                String current = Settings.Secure.getString(
+                        context.getContentResolver(),
+                        Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+                if (current == null) {
+                    current = "";
+                }
                 String value = current.isEmpty() ? component : current + ":" + component;
                 if (!run("settings put secure enabled_accessibility_services '" + value + "'")) {
                     return false;
@@ -98,13 +98,7 @@ final class ShizukuHelper {
                 return false;
             }
 
-            String after = Settings.Secure.getString(
-                    context.getContentResolver(),
-                    Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-            int enabled = Settings.Secure.getInt(
-                    context.getContentResolver(),
-                    Settings.Secure.ACCESSIBILITY_ENABLED, 0);
-            return after != null && after.contains(component) && enabled == 1;
+            return GuardAccessibilityService.isEnabled(context);
         } catch (Throwable t) {
             Log.w(TAG, "enableAccessibility", t);
             return false;

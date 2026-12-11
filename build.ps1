@@ -1,11 +1,21 @@
 param(
     [string]$Jdk = $env:JAVA_HOME,
     [string]$Sdk = $env:ANDROID_SDK_ROOT,
-    [string]$Out = "FontGuard-1.0.0.apk"
+    [string]$Out = ""
 )
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+$gradle = Get-Content (Join-Path $root "app\build.gradle") -Raw
+$versionCode = [regex]::Match($gradle, 'versionCode\s+(\d+)').Groups[1].Value
+$versionName = [regex]::Match($gradle, 'versionName\s+"([^"]+)"').Groups[1].Value
+if (-not $versionCode -or -not $versionName) {
+    throw "Cannot read versionCode/versionName from app/build.gradle"
+}
+if (-not $Out) {
+    $Out = "FontGuard-$versionName.apk"
+}
 
 if (-not $Jdk -or -not (Test-Path $Jdk)) {
     throw "JDK not found. Pass -Jdk <jdk17 directory> or set JAVA_HOME."
@@ -88,7 +98,7 @@ Write-Host "[2/7] aapt2 link"
     --manifest (Join-Path $root "app\src\main\AndroidManifest.xml") `
     --java $genDir `
     --min-sdk-version 26 --target-sdk-version 35 `
-    --version-code 1 --version-name "1.0.0" `
+    --version-code $versionCode --version-name $versionName `
     $resZip
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
