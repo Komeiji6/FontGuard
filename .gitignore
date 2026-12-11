@@ -9,3 +9,4 @@ local.properties
 *.apk
 FontGuard-source.zip
 app/libs/shizuku/*.jar
+toolchain/
