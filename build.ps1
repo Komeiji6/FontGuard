@@ -7,14 +7,6 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-if (-not $Jdk) {
-    $candidate = "D:\download\tools\jdk17\jdk-17.0.21.1+2"
-    if (Test-Path $candidate) { $Jdk = $candidate }
-}
-if (-not $Sdk) {
-    if (Test-Path "D:\download\android-sdk") { $Sdk = "D:\download\android-sdk" }
-}
-
 if (-not $Jdk -or -not (Test-Path $Jdk)) {
     throw "JDK not found. Pass -Jdk <jdk17 directory> or set JAVA_HOME."
 }
